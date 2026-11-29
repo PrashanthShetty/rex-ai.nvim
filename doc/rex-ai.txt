@@ -1,0 +1,87 @@
+*rex-ai.txt*  Persistent AI CLI side panel for Rex terminal
+
+==============================================================================
+CONTENTS                                                    *rex-ai-contents*
+
+  1. Introduction ........................... |rex-ai-intro|
+  2. Setup & Options ........................ |rex-ai-setup|
+  3. Commands ............................... |rex-ai-commands|
+  4. API .................................... |rex-ai-api|
+
+==============================================================================
+1. INTRODUCTION                                                *rex-ai-intro*
+
+rex-ai.nvim integrates Neovim with the Rex terminal multiplexer so you can
+toggle, focus, switch, and send exact code context to an AI CLI panel without
+leaving Neovim.
+
+==============================================================================
+2. SETUP & OPTIONS                                             *rex-ai-setup*
+
+Call `require("rex-ai").setup(opts)` with any of the following options:
+
+- `width` (number, default `30`):
+  Panel size as percentage (`1`..`99`) or fraction (`0`..`1`). Controls width
+  when `side` is `"left"`/`"right"`, and height when `"top"`/`"bottom"`.
+
+- `side` (string, default `"right"`):
+  One of `"left"`, `"right"`, `"top"`, `"bottom"`.
+
+- `label` (string, default `"ai-panel"`):
+  Rex block label used to track and rediscover the panel across restarts.
+
+- `active` (string, default `"agy"`):
+  Active tool key in `tools`.
+
+- `startup_delay` (number, default `600`):
+  Milliseconds to wait before pasting into a freshly spawned panel.
+
+- `shell` (string|nil, default `nil`):
+  Shell executable used to launch commands (defaults to `$SHELL` or `"zsh"`).
+
+- `tools` (table):
+  Map of tool names to `{ cmd, cont, resume }`.
+
+- `keys` (table[], default `{}`):
+  Optional list of lazy.nvim-style keymap specs:
+  `{ "<leader>ac", "<cmd>RexAI toggle<cr>", mode = "n", desc = "...", icon = ..., ft = ... }`.
+  Empty by default so `lazy.nvim` users can define top-level `keys = { ... }`
+  for lazy-loading without conflicting mappings.
+
+==============================================================================
+3. COMMANDS                                                 *rex-ai-commands*
+
+                                                                      *:RexAI*
+:RexAI [subcommand] [key=value ...]
+  Control the Rex AI panel. Subcommands:
+  - `toggle` (default)
+  - `open`
+  - `close`
+  - `focus`
+  - `select`
+  - `resume`
+  - `continue`
+  - `send [file|selection|this]`
+
+  Optional inline overrides:
+  - `side=left|right|top|bottom`
+  - `width=<1-99>`
+  - `focus=true|false`
+  - `tool=<name>`
+
+==============================================================================
+4. API                                                           *rex-ai-api*
+
+`require("rex-ai")` exposes:
+- `setup(opts)`
+- `open(opts)`
+- `toggle(opts)`
+- `focus(opts)`
+- `close()`
+- `select(opts)`
+- `resume(opts)`
+- `continue(opts)`
+- `send(kind, opts)`
+- `is_rex()`
+
+vim:tw=78:ts=8:ft=help:norl:

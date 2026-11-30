@@ -23,7 +23,7 @@ A lightweight Neovim plugin for managing a persistent AI CLI side panel (`agy`, 
 
 ```lua
 return {
-	dir = "~/src/github/nvim-plugin/rex-ai.nvim",
+	"PrashanthShetty/rex-ai.nvim",
 	cmd = "RexAI",
 	opts = {
 		width = 30, -- 30% (also accepts 0.3)

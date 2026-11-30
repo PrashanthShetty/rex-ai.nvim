@@ -4,9 +4,10 @@
 CONTENTS                                                    *rex-ai-contents*
 
   1. Introduction ........................... |rex-ai-intro|
-  2. Setup & Options ........................ |rex-ai-setup|
-  3. Commands ............................... |rex-ai-commands|
-  4. API .................................... |rex-ai-api|
+  2. Installation ........................... |rex-ai-install|
+  3. Setup & Options ........................ |rex-ai-setup|
+  4. Commands ............................... |rex-ai-commands|
+  5. API .................................... |rex-ai-api|
 
 ==============================================================================
 1. INTRODUCTION                                                *rex-ai-intro*
@@ -16,7 +17,70 @@ toggle, focus, switch, and send exact code context to an AI CLI panel without
 leaving Neovim.
 
 ==============================================================================
-2. SETUP & OPTIONS                                             *rex-ai-setup*
+2. INSTALLATION                                              *rex-ai-install*
+
+Install with `lazy.nvim`:
+>lua
+  return {
+    "PrashanthShetty/rex-ai.nvim",
+    cmd = "RexAI",
+    opts = {
+      width = 30,
+      side = "right",
+      active = "agy",
+    },
+    keys = {
+      { "<leader>ac", "<cmd>RexAI toggle<cr>", desc = "Toggle AI panel" },
+      {
+        "<leader>ax",
+        "<cmd>RexAI focus<cr>",
+        mode = { "n", "t", "i", "x" },
+        desc = "Focus AI panel",
+      },
+      { "<leader>aS", "<cmd>RexAI select<cr>", desc = "Select AI CLI" },
+      { "<leader>ad", "<cmd>RexAI close<cr>", desc = "Close AI panel" },
+      { "<leader>ar", "<cmd>RexAI resume<cr>", desc = "Resume AI session" },
+      {
+        "<leader>aC",
+        "<cmd>RexAI continue<cr>",
+        desc = "Continue AI session",
+      },
+      {
+        "<leader>ab",
+        "<cmd>RexAI send file<cr>",
+        desc = "Send current file",
+      },
+      {
+        "<leader>as",
+        "<cmd>RexAI send selection<cr>",
+        mode = "v",
+        desc = "Send selection",
+      },
+      {
+        "<leader>as",
+        "<cmd>RexAI send file<cr>",
+        ft = {
+          "NvimTree",
+          "neo-tree",
+          "oil",
+          "minifiles",
+          "netrw",
+          "snacks_picker_list",
+        },
+        desc = "Send file from explorer",
+      },
+      {
+        "<leader>at",
+        "<cmd>RexAI send this<cr>",
+        mode = { "x", "n" },
+        desc = "Send this",
+      },
+    },
+  }
+<
+
+==============================================================================
+3. SETUP & OPTIONS                                             *rex-ai-setup*
 
 Call `require("rex-ai").setup(opts)` with any of the following options:
 
@@ -49,7 +113,7 @@ Call `require("rex-ai").setup(opts)` with any of the following options:
   for lazy-loading without conflicting mappings.
 
 ==============================================================================
-3. COMMANDS                                                 *rex-ai-commands*
+4. COMMANDS                                                 *rex-ai-commands*
 
                                                                       *:RexAI*
 :RexAI [subcommand] [key=value ...]
@@ -70,7 +134,7 @@ Call `require("rex-ai").setup(opts)` with any of the following options:
   - `tool=<name>`
 
 ==============================================================================
-4. API                                                           *rex-ai-api*
+5. API                                                           *rex-ai-api*
 
 `require("rex-ai")` exposes:
 - `setup(opts)`
